@@ -2,4 +2,6 @@
 
 ## 1.0.0
 
-- initial setup
+### ⚙️ chore
+
+- initial setup of a template component macro

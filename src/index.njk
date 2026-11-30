@@ -1,0 +1,19 @@
+{%- macro component(name, params) -%}
+
+  {% set types = [ "", "atom", "molecule", "organism" ] %}
+
+  {% set PATH_FRONTEND_FOLDER = "./../../../src/frontend/components/" %}
+  {% set PATH_SHARED = "./../../" %}
+
+  {% set shared = name.split("/")[1] if "/" in name else "" %}
+  {% for type in types %}
+    {% set folder =  type + "s" + "/"  if type != "" else "" %}
+    {% set middle = "." + type  if type != ""  else "" %}
+    {% include PATH_FRONTEND_FOLDER + folder  + name + "/" + name +  ".njk" ignore missing %}
+    {% include PATH_FRONTEND_FOLDER + folder  + name + "/" + name + middle + ".njk" ignore missing %}
+    {% if shared %}
+      {% include PATH_SHARED + type + "-" + shared + "/src/" + 'index' +  ".njk" ignore missing %}
+    {% endif %}
+  {% endfor %}
+
+{%- endmacro -%}
