@@ -1,21 +1,21 @@
-# 🗂️ @robert.tools/sample
+# 🗂️ @robert.tools/template-component
 
-<description>
+A component macro template.
 
 ## 📜 Usage
 
 ### 🟢 Installation
 
 ```bash
-npm install @robert.tools/sample
+npm install @robert.tools/template-component
 ```
 
 ### 📝 Sample usage
 
 ```typescript
-import { <name> } from '@robert.tools/sample';
+import { template-component } from '@robert.tools/template-component';
 
-<name>('hello'); // '<name>: hello'
+template-component('hello'); // 'template-component: hello'
 ```
 
 ## 🗃️ commands

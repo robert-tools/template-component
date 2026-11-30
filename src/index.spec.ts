@@ -1,18 +1,18 @@
 /**
  * 🧪 testing module
- * @version <version>
- * @date <date>
- * @license <license>
- * @author <author> <github.com/<user>>
+ * @version 1.0.0
+ * @date 2026-11-30
+ * @license MIT
+ * @author Robert Willemelis <github.com/willi84>
  */
 import { sample } from './index';
 
-describe('@robert.tools/sample', () => {
-    it('should return a <name> string', () => {
+describe('@robert.tools/template-component', () => {
+    it('should return a template-component string', () => {
         expect(sample('hello')).toBe('sample: hello');
     });
 
-    it('should return a <name> string with empty input', () => {
+    it('should return a template-component string with empty input', () => {
         expect(sample('')).toBe('sample: ');
     });
 });
