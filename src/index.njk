@@ -2,15 +2,20 @@
 
   {% set types = [ "", "atom", "molecule", "organism" ] %}
 
-  {% set PATH_FRONTEND_FOLDER = "./../../../src/frontend/components/" %}
-  {% set PATH_SHARED = "./../../" %}
+  {% set PATH_FRONTEND_FOLDER = "components/" %}
+  {% set PATH_SHARED = "@robert.tools/" %}
 
   {% set shared = name.split("/")[1] if "/" in name else "" %}
   {% for type in types %}
+
+    {# 🗂️ search in local components folder #}
     {% set folder =  type + "s" + "/"  if type != "" else "" %}
     {% set middle = "." + type  if type != ""  else "" %}
-    {% include PATH_FRONTEND_FOLDER + folder  + name + "/" + name +  ".njk" ignore missing %}
-    {% include PATH_FRONTEND_FOLDER + folder  + name + "/" + name + middle + ".njk" ignore missing %}
+    {% set component_folder = PATH_FRONTEND_FOLDER + folder  + name %}
+    {% include component_folder + "/" + name +  ".njk" ignore missing %}
+    {% include component_folder + "/" + name + middle + ".njk" ignore missing %}
+
+    {# 🗂️ search in shared components folder #}
     {% if shared %}
       {% include PATH_SHARED + type + "-" + shared + "/src/" + 'index' +  ".njk" ignore missing %}
     {% endif %}
